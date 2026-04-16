@@ -1,0 +1,73 @@
+[gd_scene load_steps=10 format=3 uid="uid://7fllutfo85rv"]
+
+[ext_resource type="Texture2D" uid="uid://ccy2i1r1xynm3" path="res://WhatsApp Image 2025-11-09 at 3.35.31 PM.png" id="1_0e48y"]
+[ext_resource type="Script" uid="uid://chq8nj75giyg1" path="res://player.gd" id="1_q6r6c"]
+[ext_resource type="Texture2D" uid="uid://q6r413hcqx3l" path="res://pixil-frame-0(1).png" id="2_0hol4"]
+[ext_resource type="PackedScene" uid="uid://dexihwafs7l2d" path="res://arrow.tscn" id="2_kdubu"]
+[ext_resource type="PackedScene" uid="uid://dd5w0vjftqory" path="res://banana_tree.tscn" id="6_d21ai"]
+[ext_resource type="Texture2D" uid="uid://b0ukkegfwv1h2" path="res://world.jpeg" id="6_kdubu"]
+[ext_resource type="PackedScene" uid="uid://cee3863685k43" path="res://power_bar.tscn" id="7_d21ai"]
+[ext_resource type="AudioStream" uid="uid://b3opw2s0ta6cn" path="res://music.mp3" id="8_rj586"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0hol4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_0hol4")
+}],
+"loop": true,
+"name": &"aim",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_0e48y")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="Player" type="Node2D"]
+script = ExtResource("1_q6r6c")
+arrow_scene = ExtResource("2_kdubu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+z_index = 1
+sprite_frames = SubResource("SpriteFrames_0hol4")
+animation = &"aim"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(1800, -700)
+zoom = Vector2(0.25, 0.25)
+
+[node name="ArrowSpawn" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(124, -98)
+
+[node name="World" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(1872.0001, -839.00006)
+scale = Vector2(4.732422, 4.7460938)
+texture = ExtResource("6_kdubu")
+
+[node name="BananaTree" parent="." instance=ExtResource("6_d21ai")]
+position = Vector2(3400.405, -254)
+scale = Vector2(3.23, 3.23)
+
+[node name="PowerBar" parent="." instance=ExtResource("7_d21ai")]
+unique_name_in_owner = true
+z_index = 2
+offset_left = 1773.0
+offset_top = -1775.9998
+offset_right = 1773.0
+offset_bottom = -1775.9998
+
+[node name="MusicPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_rj586")
+autoplay = true
+parameters/looping = true
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_animation_finished"]
+[connection signal="power_selected" from="PowerBar" to="." method="handle_power_signal"]

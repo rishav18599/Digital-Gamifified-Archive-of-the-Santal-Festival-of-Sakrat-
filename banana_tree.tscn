@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://dd5w0vjftqory"]
+
+[ext_resource type="Texture2D" uid="uid://cmm8bgig78k6n" path="res://banana.png" id="1_cicad"]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_nu70h"]
+points = PackedVector2Array(-26, 211, -32, 210, -27, -22, -21, -21)
+
+[node name="BananaTree" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_cicad")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2, 0)
+shape = SubResource("ConvexPolygonShape2D_nu70h")

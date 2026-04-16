@@ -1,0 +1,88 @@
+[gd_scene load_steps=10 format=3 uid="uid://cee3863685k43"]
+
+[ext_resource type="Script" uid="uid://ba3e2e7msn8fs" path="res://power_bar.gd" id="1_gs4xm"]
+[ext_resource type="Texture2D" uid="uid://bnldrtqbhkmr1" path="res://power_bar.png" id="1_xty3s"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gs4xm"]
+atlas = ExtResource("1_xty3s")
+region = Rect2(128, 0, 16, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_atkwe"]
+atlas = ExtResource("1_xty3s")
+region = Rect2(112, 0, 16, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_61o8t"]
+atlas = ExtResource("1_xty3s")
+region = Rect2(96, 0, 16, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ujb0c"]
+atlas = ExtResource("1_xty3s")
+region = Rect2(80, 0, 16, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_65xd2"]
+atlas = ExtResource("1_xty3s")
+region = Rect2(64, 0, 16, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a75qu"]
+atlas = ExtResource("1_xty3s")
+region = Rect2(48, 0, 16, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1kgec"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gs4xm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_atkwe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_61o8t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ujb0c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_65xd2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a75qu")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="PowerBar" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -36.4635
+offset_top = 13.683533
+offset_right = -36.4635
+offset_bottom = 13.683533
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.7853982
+scale = Vector2(3.5, 3.5)
+pivot_offset = Vector2(34.749237, 37.173615)
+script = ExtResource("1_gs4xm")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = 0.7853982
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("1_xty3s")
+region_enabled = true
+region_rect = Rect2(0, 0, 16.66632, 50)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+rotation = 0.7853982
+scale = Vector2(3.5, 3.5)
+sprite_frames = SubResource("SpriteFrames_1kgec")
+frame_progress = 0.19256511
+
+[connection signal="power_selected" from="." to="." method="_on_power_selected"]
+[connection signal="power_selected" from="." to="." method="handle_power_signal"]
